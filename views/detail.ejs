@@ -1,0 +1,64 @@
+<%- include('partials/header', { judul: p.nomor_tiket }) %>
+<p><a href="/">« Kembali</a></p>
+<h1><%= p.nomor_tiket %> <span class="<%= badge(p.status) %>"><%= p.status %></span></h1>
+<div class="grid">
+  <section class="card">
+    <h2>Informasi</h2>
+    <dl>
+      <dt>Pemohon</dt><dd><%= p.pemohon %></dd>
+      <dt>Jenis dokumen</dt><dd><%= p.jenis %></dd>
+      <dt>Keperluan</dt><dd><%= p.keperluan || '-' %></dd>
+      <dt>Diajukan</dt><dd><%= tgl(p.dibuat_pada) %></dd>
+      <dt>Diperbarui</dt><dd><%= tgl(p.diperbarui_pada) %></dd>
+    </dl>
+    <% if (p.status === 'Perlu Revisi' && terakhirRevisi) { %>
+      <div class="alert error"><strong>Catatan kekurangan:</strong> <%= terakhirRevisi.catatan %></div>
+    <% } %>
+  </section>
+
+  <section class="card">
+    <h2>Berkas</h2>
+    <ul class="plain">
+      <% berkas.forEach(b => { %>
+        <li><%= b.syarat %> · v<%= b.versi %> · <a href="/berkas/<%= b.id %>"><%= b.nama_file %></a> <small>(<%= Math.round(b.ukuran / 1024) %> KB)</small></li>
+      <% }) %>
+    </ul>
+    <% if (user.role === 'pemohon' && p.status === 'Perlu Revisi') { %>
+    <form method="post" action="/permohonan/<%= p.id %>/unggah-ulang" enctype="multipart/form-data">
+      <h3>Unggah ulang berkas</h3>
+      <% syarat.forEach(s => { %>
+        <label><%= s.nama %> <input type="file" name="berkas_<%= s.id %>" accept=".pdf,.jpg,.jpeg,.png"></label>
+      <% }) %>
+      <button class="btn">Unggah Ulang</button>
+    </form>
+    <% } %>
+  </section>
+</div>
+
+<% if (user.role === 'petugas') { %>
+<section class="card">
+  <h2>Tindakan Petugas</h2>
+  <% if (!pilihan.length) { %>
+    <p class="muted">Tidak ada perubahan status yang tersedia untuk status "<%= p.status %>".</p>
+  <% } else { %>
+  <form method="post" action="/permohonan/<%= p.id %>/status">
+    <label>Ubah status menjadi
+      <select name="status_baru"><% pilihan.forEach(s => { %><option><%= s %></option><% }) %></select></label>
+    <label>Catatan / alasan <small>(wajib untuk "Perlu Revisi" dan "Ditolak")</small>
+      <textarea name="catatan" rows="3"></textarea></label>
+    <button class="btn">Simpan Status</button>
+  </form>
+  <% } %>
+</section>
+<% } %>
+
+<section class="card">
+  <h2>Riwayat Status</h2>
+  <ol class="timeline">
+    <% riwayat.forEach(r => { %>
+      <li><strong><%= r.status_baru %></strong> <small><%= tgl(r.waktu) %> · <%= r.oleh %></small>
+        <% if (r.catatan) { %><br><span><%= r.catatan %></span><% } %></li>
+    <% }) %>
+  </ol>
+</section>
+<%- include('partials/footer') %>

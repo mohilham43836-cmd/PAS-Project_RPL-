@@ -1,0 +1,12 @@
+<%- include('partials/header', { judul: 'Daftar' }) %>
+<div class="card narrow">
+  <h1>Daftar Pemohon</h1>
+  <form method="post" action="/register">
+    <label>Nama lengkap <input name="nama" value="<%= nilai.nama || '' %>" required></label>
+    <label>Email <input type="email" name="email" value="<%= nilai.email || '' %>" required></label>
+    <label>Kata sandi (min. 6 karakter) <input type="password" name="password" required></label>
+    <button class="btn">Daftar</button>
+  </form>
+  <p><a href="/login">Kembali ke login</a></p>
+</div>
+<%- include('partials/footer') %>

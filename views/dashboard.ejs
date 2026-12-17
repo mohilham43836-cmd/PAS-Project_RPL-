@@ -1,0 +1,34 @@
+<%- include('partials/header', { judul: 'Permohonan' }) %>
+<h1>Daftar Permohonan</h1>
+<form method="get" class="filter">
+  <input name="q" placeholder="Cari nomor tiket<%= user.role !== 'pemohon' ? ' / nama pemohon' : '' %>" value="<%= q %>">
+  <select name="status">
+    <option value="">Semua status</option>
+    <% STATUS.forEach(s => { %><option <%= s === status ? 'selected' : '' %>><%= s %></option><% }) %>
+  </select>
+  <button class="btn small">Terapkan</button>
+</form>
+<div class="scroll">
+<table>
+  <thead><tr><th>Nomor Tiket</th><% if (user.role !== 'pemohon') { %><th>Pemohon</th><% } %><th>Jenis Dokumen</th><th>Status</th><th>Diperbarui</th></tr></thead>
+  <tbody>
+  <% if (!daftar.length) { %><tr><td colspan="5">Belum ada permohonan.</td></tr><% } %>
+  <% daftar.forEach(p => { %>
+    <tr>
+      <td><a href="/permohonan/<%= p.id %>"><%= p.nomor_tiket %></a></td>
+      <% if (user.role !== 'pemohon') { %><td><%= p.pemohon %></td><% } %>
+      <td><%= p.jenis %></td>
+      <td><span class="<%= badge(p.status) %>"><%= p.status %></span></td>
+      <td><%= tgl(p.diperbarui_pada) %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<p class="muted"><%= total %> permohonan · Halaman <%= halaman %> dari <%= jumlahHalaman %></p>
+<div class="pager">
+  <% const qs = (h) => `?hal=${h}&status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}`; %>
+  <% if (halaman > 1) { %><a href="<%= qs(halaman - 1) %>">« Sebelumnya</a><% } %>
+  <% if (halaman < jumlahHalaman) { %><a href="<%= qs(halaman + 1) %>">Berikutnya »</a><% } %>
+</div>
+<%- include('partials/footer') %>

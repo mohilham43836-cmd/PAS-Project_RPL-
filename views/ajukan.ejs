@@ -1,0 +1,35 @@
+<%- include('partials/header', { judul: 'Ajukan Permohonan' }) %>
+<h1>Ajukan Permohonan</h1>
+<form method="post" action="/ajukan" enctype="multipart/form-data" class="card">
+  <label>Jenis dokumen
+    <select name="jenis_id" id="jenis" required>
+      <option value="">-- pilih --</option>
+      <% jenis.forEach(j => { %><option value="<%= j.id %>" <%= String(nilai.jenis_id) === String(j.id) ? 'selected' : '' %>><%= j.nama %></option><% }) %>
+    </select>
+  </label>
+  <label>Keperluan <textarea name="keperluan" rows="3"><%= nilai.keperluan || '' %></textarea></label>
+  <h2>Berkas Persyaratan</h2>
+  <p class="muted">Format PDF/JPG/PNG, maksimal 2 MB per berkas.</p>
+  <% jenis.forEach(j => { %>
+    <fieldset class="syarat" data-jenis="<%= j.id %>" hidden>
+      <legend><%= j.nama %></legend>
+      <% syarat.filter(s => s.jenis_dokumen_id === j.id).forEach(s => { %>
+        <label><%= s.nama %> <%= s.wajib ? '(wajib)' : '(opsional)' %>
+          <input type="file" name="berkas_<%= s.id %>" accept=".pdf,.jpg,.jpeg,.png" disabled></label>
+      <% }) %>
+    </fieldset>
+  <% }) %>
+  <button class="btn">Kirim Permohonan</button>
+</form>
+<script>
+  const sel = document.getElementById('jenis');
+  function tampil() {
+    document.querySelectorAll('.syarat').forEach(f => {
+      const aktif = f.dataset.jenis === sel.value;
+      f.hidden = !aktif;
+      f.querySelectorAll('input').forEach(i => i.disabled = !aktif);
+    });
+  }
+  sel.addEventListener('change', tampil); tampil();
+</script>
+<%- include('partials/footer') %>

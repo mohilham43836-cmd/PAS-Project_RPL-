@@ -1,0 +1,13 @@
+<%- include('partials/header', { judul: 'Login' }) %>
+<div class="card narrow">
+  <h1>Login</h1>
+  <form method="post" action="/login">
+    <label>Email <input type="email" name="email" value="<%= email %>" required></label>
+    <label>Kata sandi <input type="password" name="password" required></label>
+    <button class="btn">Masuk</button>
+  </form>
+  <p>Belum punya akun? <a href="/register">Daftar sebagai pemohon</a></p>
+  <details><summary>Akun contoh (data fiktif)</summary>
+    <small>admin@contoh.id / admin123<br>petugas@contoh.id / petugas123<br>pemohon@contoh.id / pemohon123</small></details>
+</div>
+<%- include('partials/footer') %>

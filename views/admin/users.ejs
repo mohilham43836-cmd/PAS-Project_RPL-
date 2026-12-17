@@ -1,0 +1,20 @@
+<%- include('../partials/header', { judul: 'Akun' }) %>
+<h1>Kelola Akun</h1>
+<form method="post" action="/admin/users" class="card">
+  <h2>Tambah Akun</h2>
+  <label>Nama <input name="nama" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Kata sandi <input type="password" name="password" required></label>
+  <label>Peran <select name="role"><option>pemohon</option><option>petugas</option><option>admin</option></select></label>
+  <button class="btn">Tambah</button>
+</form>
+<div class="scroll"><table>
+  <thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% users.forEach(u => { %>
+    <tr><td><%= u.nama %></td><td><%= u.email %></td><td><%= u.role %></td><td><%= u.aktif ? 'aktif' : 'nonaktif' %></td>
+      <td><form method="post" action="/admin/users/<%= u.id %>/toggle"><button class="btn small ghost"><%= u.aktif ? 'Nonaktifkan' : 'Aktifkan' %></button></form></td></tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header', { judul: 'Rekap' }) %>
+<h1>Rekap Permohonan</h1>
+<form method="get" class="filter">
+  <label>Dari <input type="date" name="dari" value="<%= dari %>"></label>
+  <label>Sampai <input type="date" name="sampai" value="<%= sampai %>"></label>
+  <button class="btn small">Tampilkan</button>
+</form>
+<p><strong>Total permohonan: <%= hasil.total %></strong></p>
+<div class="grid">
+  <section class="card"><h2>Per Status</h2>
+    <% hasil.perStatus.forEach(s => { %>
+      <div class="bar"><span><%= s.status %></span><i style="width:<%= hasil.total ? Math.round(s.jumlah / hasil.total * 100) : 0 %>%"></i><b><%= s.jumlah %></b></div>
+    <% }) %>
+    <% if (!hasil.perStatus.length) { %><p class="muted">Tidak ada data.</p><% } %>
+  </section>
+  <section class="card"><h2>Per Jenis Dokumen</h2>
+    <table><thead><tr><th>Jenis</th><th>Jumlah</th></tr></thead><tbody>
+      <% hasil.perJenis.forEach(j => { %><tr><td><%= j.nama %></td><td><%= j.jumlah %></td></tr><% }) %>
+      <% if (!hasil.perJenis.length) { %><tr><td colspan="2">Tidak ada data.</td></tr><% } %>
+    </tbody></table>
+  </section>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,24 @@
+<%- include('../partials/header', { judul: 'Jenis Dokumen' }) %>
+<h1>Kelola Jenis Dokumen & Persyaratan</h1>
+<form method="post" action="/admin/jenis" class="card">
+  <h2>Tambah Jenis Dokumen</h2>
+  <label>Nama <input name="nama" required></label>
+  <label>Deskripsi <input name="deskripsi"></label>
+  <button class="btn">Tambah</button>
+</form>
+<% jenis.forEach(j => { %>
+<section class="card">
+  <h2><%= j.nama %> <small class="muted"><%= j.aktif ? '(aktif)' : '(nonaktif)' %></small></h2>
+  <p class="muted"><%= j.deskripsi %></p>
+  <ul class="plain">
+    <% syarat.filter(s => s.jenis_dokumen_id === j.id).forEach(s => { %><li><%= s.nama %> <small>(<%= s.wajib ? 'wajib' : 'opsional' %>)</small></li><% }) %>
+  </ul>
+  <form method="post" action="/admin/jenis/<%= j.id %>/persyaratan" class="filter">
+    <input name="nama" placeholder="Nama persyaratan baru" required>
+    <label><input type="checkbox" name="wajib" checked> wajib</label>
+    <button class="btn small">Tambah Persyaratan</button>
+  </form>
+  <form method="post" action="/admin/jenis/<%= j.id %>/toggle"><button class="btn small ghost"><%= j.aktif ? 'Nonaktifkan' : 'Aktifkan' %></button></form>
+</section>
+<% }) %>
+<%- include('../partials/footer') %>

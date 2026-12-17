@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= typeof judul !== 'undefined' ? judul + ' - ' : '' %>Pelacakan Permohonan Dokumen</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">Pelacakan Permohonan</a>
+  <% if (user) { %>
+  <nav>
+    <a href="/">Permohonan</a>
+    <% if (user.role === 'pemohon') { %><a href="/ajukan">Ajukan Baru</a><% } %>
+    <% if (user.role !== 'pemohon') { %><a href="/rekap">Rekap</a><% } %>
+    <% if (user.role === 'admin') { %><a href="/admin/jenis">Jenis Dokumen</a><a href="/admin/users">Akun</a><% } %>
+    <a href="/notifikasi">Notifikasi<% if (belumDibaca) { %> <span class="pill"><%= belumDibaca %></span><% } %></a>
+    <form method="post" action="/logout" class="inline"><button class="link"><%= user.nama %> (<%= user.role %>) · Keluar</button></form>
+  </nav>
+  <% } %>
+</header>
+<main class="container">
+<% if (flash) { %><div class="alert <%= flash.tipe %>" role="alert"><%= flash.pesan %></div><% } %>

@@ -1,0 +1,13 @@
+<%- include('partials/header', { judul: 'Notifikasi' }) %>
+<h1>Notifikasi</h1>
+<form method="post" action="/notifikasi/baca"><button class="btn small">Tandai semua sudah dibaca</button></form>
+<ul class="notif">
+  <% if (!daftar.length) { %><li class="muted">Belum ada notifikasi.</li><% } %>
+  <% daftar.forEach(n => { %>
+    <li class="<%= n.dibaca ? '' : 'baru' %>">
+      <% if (n.permohonan_id) { %><a href="/permohonan/<%= n.permohonan_id %>"><%= n.pesan %></a><% } else { %><%= n.pesan %><% } %>
+      <small><%= tgl(n.waktu) %></small>
+    </li>
+  <% }) %>
+</ul>
+<%- include('partials/footer') %>
